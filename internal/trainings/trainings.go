@@ -20,12 +20,15 @@ type Training struct {
 func (t *Training) Parse(datastring string) error {
 	parts := strings.Split(datastring, ",")
 	if len(parts) != 3 {
-		return fmt.Errorf("invalid data format")
+		return fmt.Errorf("неверный формат данных")
 	}
 
 	steps, err := strconv.Atoi(parts[0])
 	if err != nil {
 		return err
+	}
+	if steps <= 0 {
+		return fmt.Errorf("steps must be positive")
 	}
 	t.Steps = steps
 
@@ -34,6 +37,9 @@ func (t *Training) Parse(datastring string) error {
 	duration, err := time.ParseDuration(parts[2])
 	if err != nil {
 		return err
+	}
+	if duration <= 0 {
+		return fmt.Errorf("duration must be positive")
 	}
 	t.Duration = duration
 
